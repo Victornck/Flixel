@@ -26,6 +26,13 @@ a {
 a:hover {
     text-decoration: underline;
 }
+.logo {
+    width: 140px;       /* tamanho ideal */
+    max-width: 90%;     /* nunca passa da tela */
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+}
 
 /* CONTEÚDO CENTRAL */
 .center-page {
