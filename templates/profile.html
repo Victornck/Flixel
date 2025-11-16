@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user['username'] }} - Perfil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body style="background:#000; color:white; font-family:sans-serif;">
+<div class="center-page" style="max-width:600px; margin:auto; padding:20px;">
+
+    <h1>@{{ user['username'] }}</h1>
+
+    <!-- FOTO DE PERFIL -->
+    {% if user['profile_pic'] and user['profile_pic'] != 'default.png' %}
+        <img src="{{ url_for('static', filename='uploads/profile_pics/' ~ user['profile_pic']) }}"
+             style="width:100px; height:100px; border-radius:50%; object-fit:cover;">
+    {% else %}
+        <img src="{{ url_for('static', filename='default.png') }}"
+             style="width:100px; height:100px; border-radius:50%; object-fit:cover;">
+    {% endif %}
+
+    <!-- FORM PARA TROCAR FOTO -->
+    {% if current_user_id == user['id'] %}
+        <form action="/update_profile_pic" method="POST" enctype="multipart/form-data" style="margin-top:15px;">
+            <input type="file" name="photo" accept="image/*" 
+                   style="color:white; margin-bottom:5px;">
+            <button type="submit" 
+                    style="background:#444; padding:5px 10px; border-radius:5px; color:white;">
+                Enviar nova foto
+            </button>
+        </form>
+    {% endif %}
+
+    <hr style="border-color:#333; margin:20px 0;">
+
+    <!-- POSTS -->
+    {% for post in posts %}
+    <div style="padding:15px; background:#111; border-radius:10px; margin-bottom:15px;">
+        
+        {% if post['content'] %}
+            <p>{{ post['content'] }}</p>
+        {% endif %}
+        
+        {% if post['image'] %}
+            <img src="{{ url_for('static', filename='uploads/posts/' ~ post['image']) }}"
+                 style="width:100%; max-height:350px; object-fit:cover; margin-top:10px; border-radius:10px;">
+        {% endif %}
+        
+        <small style="color:#777;">{{ post['created_at'] }}</small>
+
+        <!-- COMENTÁRIOS -->
+        <div style="margin-top:10px;">
+            {% for comment in post['comments'] %}
+                <p style="color:white; margin:3px 0;">
+                    <strong>@{{ comment['username'] }}:</strong> {{ comment['text'] }}
+                </p>
+            {% endfor %}
+        </div>
+
+        <!-- FORM DE COMENTÁRIO -->
+        <form method="POST" action="/comment/{{ post['post_id'] }}" style="margin-top:10px;">
+            <input type="text" name="comment" placeholder="Comentar..."
+                   style="width:100%; padding:5px; border-radius:5px; background:#222; color:white; border:1px solid #333;">
+            <button type="submit" style="margin-top:5px;">Comentar</button>
+        </form>
+
+        <!-- BOTÃO APAGAR POST -->
+        {% if post['author_id'] == current_user_id %}
+        <form method="POST" action="/delete_post/{{ post['post_id'] }}" style="margin-top:10px;">
+            <button style="background:red; padding:5px 10px; border-radius:5px;">Apagar</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+        <!-- MENU -->
+<div style="display:flex; gap:15px; margin-top:30px;">
+
+    <a href="{{ url_for('home') }}" 
+       style="padding:10px 20px; background:#cb5353; color:white; 
+              border-radius:10px; text-decoration:none; font-weight:bold;
+              transition:0.2s;">
+        Feed
+    </a>
+
+    <a href="{{ url_for('user_profile', username=session.get('user')) }}" 
+       style="padding:10px 20px; background:#cb5353; color:white; 
+              border-radius:10px; text-decoration:none; font-weight:bold;
+              transition:0.2s;">
+        Perfil
+    </a>
+
+    <a href="{{ url_for('logout') }}" 
+       style="padding:10px 20px; background:#cb5353; color:white; 
+              border-radius:10px; text-decoration:none; font-weight:bold;
+              transition:0.2s;">
+        Sair
+    </a>
+</div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLIXEL - Feed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body style="background:#000; color:white; font-family:sans-serif;">
+
+<div class="center-page" style="max-width: 600px; margin:auto; padding:20px;">
+
+    <!-- PESQUISA -->
+    <form method="GET" action="{{ url_for('search') }}" style="margin-bottom:20px;">
+        <input type="text" name="query" placeholder="Pesquisar usuários..."
+               style="width:100%; padding:10px; border-radius:5px; border:1px solid #333; background:#111; color:white;">
+    </form>
+
+    <!-- CRIAR POST -->
+    <form method="POST" action="{{ url_for('create_post') }}" enctype="multipart/form-data" style="margin-bottom:20px;">
+        <textarea name="content" placeholder="Escreva algo..."
+                  style="width:100%; height:80px; padding:10px; background:#111; border-radius:8px; border:1px solid #333; color:white;"></textarea>
+        <input type="file" name="photo" accept="image/*" style="margin-top:10px;">
+        <button type="submit" style="margin-top:10px; padding:5px 15px;">Postar</button>
+    </form>
+
+    <hr style="border-color:#333; margin:20px 0;">
+
+    <h1>Feed</h1>
+
+    <!-- POSTS -->
+    {% for post in posts %}
+    <div style="padding:15px; background:#111; border-radius:10px; margin-bottom:15px;">
+
+        <!-- FOTO + NOME -->
+        <div style="display:flex; gap:10px; align-items:center;">
+
+            <!-- FOTO -->
+            {% if post['profile_pic'] and post['profile_pic'] != 'default.png' %}
+                <img src="{{ url_for('static', filename='uploads/profile_pics/' ~ post['profile_pic']) }}"
+                     style="width:42px; height:42px; border-radius:50%; object-fit:cover;">
+            {% else %}
+                <img src="{{ url_for('static', filename='default.png') }}"
+                     style="width:42px; height:42px; border-radius:50%; object-fit:cover;">
+            {% endif %}
+
+            <!-- LINK PARA PERFIL -->
+            <a href="{{ url_for('user_profile', username=post['username']) }}"
+               style="color:red; text-decoration:none; font-weight:bold;">
+                @{{ post['username'] }}
+            </a>
+        </div>
+
+        <!-- TEXTO -->
+        {% if post['content'] %}
+        <p style="margin-top:10px;">{{ post['content'] }}</p>
+        {% endif %}
+
+        <!-- IMAGEM -->
+        {% if post['image'] %}
+        <img src="{{ url_for('static', filename='uploads/posts/' ~ post['image']) }}"
+             style="width:100%; max-height:350px; object-fit:cover; margin-top:10px; border-radius:10px;">
+        {% endif %}
+
+        <!-- DATA -->
+        <small style="color:#777;">{{ post['created_at'] }}</small>
+
+        <!-- LISTA DE COMENTÁRIOS -->
+        <div style="margin-top:10px;">
+            {% for comment in post['comments'] %}
+            <p style="color:white; margin:3px 0;">
+                <strong>@{{ comment['username'] }}:</strong> {{ comment['text'] }}
+            </p>
+            {% endfor %}
+        </div>
+
+        <!-- COMENTAR -->
+        <form method="POST" action="{{ url_for('add_comment', post_id=post['post_id']) }}" style="margin-top:10px;">
+            <input type="text" name="text" placeholder="Comentar..."
+                   style="width:100%; padding:5px; border-radius:5px; background:#222; color:white; border:1px solid #333;">
+            <button type="submit" style="margin-top:5px;">Comentar</button>
+        </form>
+
+        <!-- EDITAR/DELETAR -->
+        {% if post['author_id'] == current_user_id %}
+        <div style="display:flex; gap:10px; margin-top:10px;">
+
+            <!-- EDITAR POST -->
+            <a href="{{ url_for('edit_post', post_id=post['post_id']) }}"
+               style="padding:5px 10px; background:#444; border-radius:5px; color:white; text-decoration:none;">
+               Editar
+            </a>
+
+            <!-- APAGAR POST -->
+            <form method="POST" action="{{ url_for('delete_post', post_id=post['post_id']) }}">
+                <button style="background:red; padding:5px 10px; border-radius:5px; color:white;">
+                    Apagar
+                </button>
+            </form>
+
+        </div>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <!-- MENU -->
+<div style="display:flex; gap:15px; margin-top:30px;">
+
+    <a href="{{ url_for('home') }}" 
+       style="padding:10px 20px; background:#cb5353; color:white; 
+              border-radius:10px; text-decoration:none; font-weight:bold;
+              transition:0.2s;">
+        Feed
+    </a>
+
+    <a href="{{ url_for('user_profile', username=session.get('user')) }}" 
+       style="padding:10px 20px; background:#cb5353; color:white; 
+              border-radius:10px; text-decoration:none; font-weight:bold;
+              transition:0.2s;">
+        Perfil
+    </a>
+
+    <a href="{{ url_for('logout') }}" 
+       style="padding:10px 20px; background:#cb5353; color:white; 
+              border-radius:10px; text-decoration:none; font-weight:bold;
+              transition:0.2s;">
+        Sair
+    </a>
+
+</div>
+
+
+</div>
+</body>
+</html>

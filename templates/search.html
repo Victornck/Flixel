@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesquisar - FLIXEL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="center-page" style="max-width:600px; margin:auto;">
+    <h2>Pesquisar usuários</h2>
+    <form method="GET" action="/search" style="margin-bottom:12px;">
+      <input type="text" name="query" placeholder="Pesquisar usuários..." value="{{ query }}" style="width:100%; padding:10px;">
+    </form>
+
+    {% if results %}
+      {% for u in results %}
+        <a href="{{ url_for('user_profile', username=u['username']) }}" class="search-item">
+          <img src="{{ url_for('static', filename='uploads/profile_pics/' ~ (u['profile_pic'] or 'default.png')) }}" class="avatar">
+          <strong>@{{ u['username'] }}</strong>
+        </a>
+      {% endfor %}
+    {% else %}
+      <p class="muted">Nenhum usuário encontrado.</p>
+    {% endif %}
+
+    <p style="margin-top:12px;"><a href="{{ url_for('home') }}">Voltar</a></p>
+  </div>
+</body>
+</html>

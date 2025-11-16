@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLIXEL - Início</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+<div class="center-page">
+
+    <!-- Logo -->
+    <img src="{{ url_for('static', filename='Logo.png') }}" class="logo">
+
+    <!-- Título -->
+    <h1 style="margin-top: 10px; font-size: 28px;">Bem-vindo ao FLIXEL</h1>
+
+    <!-- Subtítulo -->
+    <p style="color:#ccc; margin-top:10px; font-size:15px;">
+        Conecte-se com seus amigos e compartilhe momentos.
+    </p>
+
+    <!-- Ações -->
+    <div style="margin-top: 25px; width:100%; max-width:320px;">
+
+        <a href="{{ url_for('register') }}">
+            <button style="width:100%; margin-bottom:12px;">Criar conta</button>
+        </a>
+
+        <a href="{{ url_for('login') }}">
+            <button style="width:100%; background:#333;">Entrar</button>
+        </a>
+
+    </div>
+
+    <p class="textolink" style="margin-top:25px;">
+        Já tem conta? <a href="{{ url_for('login') }}">Entrar</a>
+    </p>
+
+</div>
+</body>
+</html>

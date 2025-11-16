@@ -1,0 +1,137 @@
+:root {
+    --bg: #000;
+    --card: #0f0f0f;
+    --muted: #777;
+    --accent: #ff2d2d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* LINKS GLOBAIS */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* CONTEÚDO CENTRAL */
+.center-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    min-height: 100vh;
+}
+
+/* FORMULÁRIOS */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+/* BOTÕES */
+button {
+    background: var(--accent);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c51f1f;
+}
+
+/* CARDS */
+.card {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    width: 100%;
+    border: 1px solid #222;
+}
+
+/* AVATARES */
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+}
+
+/* TEXTO */
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.username {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* BOTÃO DE APAGAR */
+.danger {
+    background: #7b0000;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+/* BOTÕES DO MENU (DEV JÚNIOR) */
+.menu-btn {
+    background: #cb5353;
+    padding: 10px 18px;
+    border-radius: 10px;
+    color: white !important;
+    font-weight: bold;
+    display: inline-block;
+    margin: 0 5px;
+    transition: 0.2s;
+    text-decoration: none !important; /* proteção básica */
+}
+
+.menu-btn:hover {
+    background: #a94242;
+    transform: scale(1.05);
+}
+
+/* corrigir páginas que sobrescrevem links */
+.menu-btn:visited {
+    color: white !important;
+}
+
+.menu-btn:active {
+    color: white !important;
+}

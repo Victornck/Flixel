@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@{{ username }} - FLIXEL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="center-page" style="max-width:600px; margin:auto;">
+    <h1>@{{ username }}</h1>
+
+    {% if profile_pic and profile_pic != 'default.png' %}
+      <img src="{{ url_for('static', filename='uploads/profile_pics/' ~ profile_pic) }}" class="avatar-large">
+    {% else %}
+      <img src="{{ url_for('static', filename='default.png') }}" class="avatar-large">
+    {% endif %}
+
+    <hr>
+    <h3>Posts</h3>
+    {% for post in posts %}
+      <div class="card">
+        <p>{{ post['content'] }}</p>
+        {% if post['image'] %}
+          <img src="{{ url_for('static', filename='uploads/posts/' ~ post['image']) }}" style="width:100%; border-radius:8px;">
+        {% endif %}
+        <small class="muted">{{ post['created_at'] }}</small>
+      </div>
+    {% else %}
+      <p class="muted">Esse usuário não postou nada ainda.</p>
+    {% endfor %}
+    <p style="margin-top:12px;"><a href="{{ url_for('home') }}">Voltar</a></p>
+  </div>
+</body>
+</html>
